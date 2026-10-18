@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{setspace}
+\onehalfspacing
+
+% προαιρετικά για καλύτερα margins
+\usepackage[a4paper,margin=2.5cm]{geometry}
+%#TODO check FONT SIZE AND SPACING
+%#TODO change allignment to left side
+%#TODO change title font size
+\usepackage{graphicx}
+
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Christoforos Fragkakis - s6230112},
+    pdfpagemode=FullScreen,
+}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO]{\nouppercase{\leftmark\hfill\rightmark}}
+\fancyfoot[LE, RO]{\thepage}
+\fancyfoot[RE, LO]{Christoforos Fragkakis}
+
+\author{Christoforos Fragkakis - s6230112}
+\title{title}
+\date{}
+
+\begin{document}
+\begin{center}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=100pt]{images/Aueb Emblem.png}
+\end{figure}
+
+{\LARGE \textsc{Athens University of Economics and Business}}\\[0.3cm]
+\rule{8cm}{0.4pt}\\[0.3cm]
+{\Large \textsc{Τμήμα Στατιστικής}}\\
+
+\vspace{4cm}
+
+\rule{\textwidth}{0.4pt}\\[0.5cm]
+
+{\LARGE Τεχνητή Νοημοσύνη}\\[0.3cm]
+{\large \textsc{Εργασία 1}}\\[0.2cm]
+
+\vspace{0.5cm}
+\rule{\textwidth}{0.4pt}
+
+\vfill
+
+\LARGE \textbf{Προπτυχιακοί}\\
+\Large Fullname: Christoforos Fragkakis\\
+\Large Registry Number: 6230112\\
+\Large Third year of study\\[1cm]
+
+
+\end{center}
+\pagebreak
+
+\tableofcontents
+\pagebreak
+
+\section{Εισαγωγή}
+
+\end{document}

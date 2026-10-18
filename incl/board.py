@@ -1,0 +1,69 @@
+from incl.game_states import *
+
+
+#Constants
+BOARD_SIZE : int = 8
+
+BOARD_EMPTY = 0
+BOARD_WHITE = 1
+BOARD_BLACK = 2
+#/Constants
+
+BOARD : list[list[int]] = [None] * BOARD_SIZE # pyright: ignore[reportAssignmentType]
+
+
+def InitBoard() -> None:
+    global BOARD
+    for i in range(BOARD_SIZE):
+        BOARD[i] = [BOARD_EMPTY] * BOARD_SIZE
+    
+    BOARD[3][3] = BOARD_WHITE
+    BOARD[4][4] = BOARD_WHITE
+
+    BOARD[3][4] = BOARD_BLACK
+    BOARD[4][3] = BOARD_BLACK
+
+def DrawBoard(playing_piece : int) -> None:
+    global BOARD
+    #TODO SHOW RECOMMENDED PLAYS
+    final_string : str = ""
+    header = "+--" * BOARD_SIZE
+    header += "+"
+    for row in BOARD:
+        final_string += header + '\n'
+        str_ : str = "|"
+        for val in row:
+            char : str = " "
+            if val == BOARD_EMPTY:
+                char = "  "
+            elif val == BOARD_WHITE:
+                char = "⚪"
+            elif val == BOARD_BLACK:
+                char = "🔴" #terminal is black usually
+            else:
+                char = "e" #e for error
+            char += "|"
+            str_ += char
+        final_string += str_ + '\n'
+    final_string += header + '\n'
+    print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
+    print(final_string)
+
+def IsLegalMove(row : int, col : int, piece_color : int) -> bool:
+    assert row >= 0 and row < 8
+    assert col >= 0 and col < 8
+    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
+
+    #TODO Check what is a legal move and what is not.
+
+    return False
+
+def CheckGameState() -> GameState:
+    """
+    Returns true if the board signifies that the game is over.
+    """
+    return NullGameState()
+
+if __name__ == "__main__":
+    InitBoard()
+    DrawBoard(BOARD_WHITE)
