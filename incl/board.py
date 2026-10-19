@@ -10,7 +10,8 @@ BOARD_BLACK = 2
 #/Constants
 
 BOARD : list[list[int]] = [None] * BOARD_SIZE # pyright: ignore[reportAssignmentType]
-
+BOARD_WHITE_LEGAL_MOVES : list[tuple[int, int]] = []
+BOARD_BLACK_LEGAL_MOVES : list[tuple[int, int]] = []
 
 def InitBoard() -> None:
     global BOARD
@@ -25,7 +26,7 @@ def InitBoard() -> None:
 
 def DrawBoard(playing_piece : int) -> None:
     global BOARD
-    #TODO SHOW RECOMMENDED PLAYS
+    #TODO SHOW LEGAL MOVES
     final_string : str = ""
     header = "+--" * BOARD_SIZE
     header += "+"
@@ -49,7 +50,7 @@ def DrawBoard(playing_piece : int) -> None:
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
-def IsLegalMove(row : int, col : int, piece_color : int) -> bool:
+def _IsLegalMove(row : int, col : int, piece_color : int) -> bool:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
@@ -57,6 +58,23 @@ def IsLegalMove(row : int, col : int, piece_color : int) -> bool:
     #TODO Check what is a legal move and what is not.
 
     return False
+
+def FindLegalMoves(piece_color : int) -> None:
+    global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
+
+    if(piece_color == BOARD_WHITE):
+        selected_board = BOARD_WHITE_LEGAL_MOVES
+    else:
+        selected_board = BOARD_BLACK_LEGAL_MOVES
+
+    selected_board.clear()
+
+    for row in range(BOARD_SIZE):
+        for col in range(BOARD_SIZE):
+            if(not _IsLegalMove(row, col, piece_color)): continue
+            
+            selected_board.append((row, col))
+
 
 def CheckGameState() -> GameState:
     """

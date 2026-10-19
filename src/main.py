@@ -34,9 +34,11 @@ def PrintTokens() -> None:
 def GameLoop() -> None:
     assert Player1 != None
     assert Player2 != None
+    assert Player1.entitled_piece != Player2.entitled_piece
     
     state : GameState
     while(GameRunning):
+        FindLegalMoves(Player1.entitled_piece)
         DrawBoard(Player1.entitled_piece)
         PrintTokens()
 
@@ -44,6 +46,7 @@ def GameLoop() -> None:
         state = CheckGameState()
         HandleState(state)
 
+        FindLegalMoves(Player2.entitled_piece)
         DrawBoard(Player2.entitled_piece)
         PrintTokens()
 
@@ -62,7 +65,6 @@ def Main() -> None:
     #TODO βάλε επιλογή του παίχτη 1) αν θέλει να παίξει εναντίον ai. 2) τι χρώμα να έχει.
     Player1 = HumanPlayer(BOARD_WHITE)
     Player2 = AiPlayer(BOARD_BLACK)
-
 
 
 if __name__ == "__main__":
