@@ -13,6 +13,24 @@ BOARD : list[list[int]] = [None] * BOARD_SIZE # pyright: ignore[reportAssignment
 BOARD_WHITE_LEGAL_MOVES : list[tuple[int, int]] = []
 BOARD_BLACK_LEGAL_MOVES : list[tuple[int, int]] = []
 
+class TextColor:
+    RESET = "\033[0m"
+    CYAN = "\033[96m"
+    GREEN = "\033[92m"
+    BOLD = "\033[1m"
+    BROWN = "\033[38;2;150;75;0m"
+    DARK_BROWN = "\033[38;2;90;45;10m"
+    TAN = "\033[38;2;210;180;140m"
+    BEIGE = "\033[38;2;245;245;220m"
+    ORANGE = "\033[38;2;255;140;0m"
+    PINK = "\033[38;2;255;105;180m"
+    GOLD = "\033[38;2;255;215;0m"
+    LIME = "\033[38;2;50;205;50m"
+    TEAL = "\033[38;2;0;128;128m"
+    NAVY = "\033[38;2;0;0;128m"
+    CORAL = "\033[38;2;255;127;80m"
+    LAVENDER = "\033[38;2;181;126;220m"
+
 def InitBoard() -> None:
     global BOARD
     for i in range(BOARD_SIZE):
@@ -27,7 +45,7 @@ def InitBoard() -> None:
 def DrawBoard(playing_piece : int) -> None:
     global BOARD
     #TODO SHOW LEGAL MOVES
-    final_string : str = ""
+    final_string : str = TextColor.TAN
     header = "+--" * BOARD_SIZE
     header += "+"
     for row in BOARD:
@@ -46,7 +64,7 @@ def DrawBoard(playing_piece : int) -> None:
             char += "|"
             str_ += char
         final_string += str_ + '\n'
-    final_string += header + '\n'
+    final_string += header + TextColor.RESET + '\n'
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
