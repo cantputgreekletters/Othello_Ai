@@ -8,11 +8,6 @@ class NullGameState(GameState):
 class GameEndedState(GameState):
     pass
 
-class Player1WinsState(GameState):
-    pass
-
-class Player2WinsState(GameState):
-    pass
 
 if __name__ == "__main__":
     state : GameState = NullGameState()
