@@ -75,6 +75,12 @@ def FindLegalMoves(piece_color : int) -> None:
             
             selected_board.append((row, col))
 
+def PlayPiece(piece_color : int, row : int, col : int) -> None:
+    assert row >= 0 and row < 8
+    assert col >= 0 and col < 8
+    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
+
+    #TODO add logic to playing the piece
 
 def CheckGameState() -> GameState:
     """
