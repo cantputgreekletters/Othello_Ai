@@ -16,23 +16,21 @@ class HumanPlayer(BasePlayer):
 
     @staticmethod
     def _input() -> tuple[int, int]: #returns i,j in [0, BOARD_SIZE - 1]
-        while True:
-            try:
-                inp1 = int(input("Give row: "))       
-            except ValueError:
-                continue
-            if(inp1 >= 0 and inp1 < BOARD_SIZE):
-                break
-
-        while True:
-            try:
-                inp2 = int(input("Give col: "))       
-            except ValueError:
-                continue
-            if(inp2 >= 0 and inp2 < BOARD_SIZE):
-                break
-
-        return (inp1, inp2)
+        def _get_input(msg : str) -> int:
+            while True:
+                try:
+                    inp = int(input(msg))       
+                except ValueError:
+                    continue
+                if(inp >= 0 and inp < BOARD_SIZE):
+                    break
+            
+            return inp
+        
+        row : int = _get_input("Give row: ")
+        col : int = _get_input("Give col: ")
+        
+        return (row, col)
     
     def Play(self) -> None:
         if(self.entitled_piece == BOARD_BLACK):
