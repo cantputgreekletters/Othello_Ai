@@ -29,10 +29,6 @@ def DrawBoard(playing_piece : int) -> None:
 
     assert playing_piece in (BOARD_WHITE, BOARD_BLACK)
 
-    final_string : str = ""
-    header = "+--" * BOARD_SIZE
-    header += "+"
-    
     legal_move_char : str
     selected_legal_moves : list[tuple[int, int]]
     if(playing_piece == BOARD_BLACK):
@@ -44,6 +40,14 @@ def DrawBoard(playing_piece : int) -> None:
     else:
         selected_legal_moves = []
         legal_move_char = ""
+
+    final_string : str = "".join(
+        map(
+            lambda x: f"  {x}",list(range(0, 8))
+            )
+        ) + "\n"
+    header = " "+"+--" * BOARD_SIZE
+    header += "+"
 
     for row_idx, row in enumerate(BOARD):
         final_string += header + '\n'
@@ -66,7 +70,7 @@ def DrawBoard(playing_piece : int) -> None:
             char += "|"
             str_ += char
 
-        final_string += str_ + '\n'
+        final_string += f"{row_idx}{str_}\n"
 
     final_string += header + '\n'
 
