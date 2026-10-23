@@ -30,10 +30,25 @@ def DrawBoard(playing_piece : int) -> None:
     final_string : str = ""
     header = "+--" * BOARD_SIZE
     header += "+"
-    for row in BOARD:
+    
+    legal_move_char : str
+    selected_legal_moves : list[tuple[int, int]]
+    if(playing_piece == BOARD_BLACK):
+        selected_legal_moves = BOARD_BLACK_LEGAL_MOVES
+        legal_move_char = "⭕"
+    elif(playing_piece == BOARD_WHITE):
+        selected_legal_moves = BOARD_WHITE_LEGAL_MOVES
+        legal_move_char = "🟡"
+    else:
+        #raise error(?)
+        selected_legal_moves = []
+        legal_move_char = ""
+
+    for row_idx, row in enumerate(BOARD):
         final_string += header + '\n'
         str_ : str = "|"
-        for val in row:
+
+        for cold_idx, val in enumerate(row):
             char : str = " "
             if val == BOARD_EMPTY:
                 char = "  "
@@ -41,8 +56,13 @@ def DrawBoard(playing_piece : int) -> None:
                 char = "⚪"
             elif val == BOARD_BLACK:
                 char = "🔴" #terminal is black usually
+            elif((row_idx, cold_idx) in selected_legal_moves):
+                char = legal_move_char
             else:
                 char = "e" #e for error
+            
+            
+
             char += "|"
             str_ += char
         final_string += str_ + '\n'
@@ -90,4 +110,6 @@ def CheckGameState() -> GameState:
 
 if __name__ == "__main__":
     InitBoard()
+    FindLegalMoves(BOARD_WHITE)
+    print(BOARD_WHITE_LEGAL_MOVES)
     DrawBoard(BOARD_WHITE)

@@ -12,13 +12,8 @@ message_buffer : str | None = None
 def HandleState(state : GameState) -> None:
     global GameRunning, message_buffer
 
-    if(state in (GameEndedState, Player1WinsState, Player2WinsState)):
+    if(state == GameEndedState):
         GameRunning = False
-
-        if(state == Player1WinsState):
-            message_buffer = "Player 1 wins!"
-        if(state == Player2WinsState):
-            message_buffer = "Player 2 wins!"
 
 def PrintTokens() -> None:
     #Count tokens
