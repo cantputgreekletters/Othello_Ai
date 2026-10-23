@@ -50,4 +50,4 @@ class HumanPlayer(BasePlayer):
             print("The move you picked is not legal")
             inp : tuple[int, int] = self._input()
         row,col = inp
-        PlayPiece(self.entitled_piece, row, col)
+        PlayPiece(BOARD, self.entitled_piece, row, col)

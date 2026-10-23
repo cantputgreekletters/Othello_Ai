@@ -98,7 +98,17 @@ def FindLegalMoves(piece_color : int) -> None:
             
             selected_board.append((row, col))
 
-def PlayPiece(piece_color : int, row : int, col : int) -> None:
+def _FlipPiece(board : list[list[int]], row : int, col : int) -> None:
+    val : int = board[row][col]
+    if(val == BOARD_WHITE):
+        board[row][col] = BOARD_BLACK
+    elif(val == BOARD_BLACK):
+        board[row][col] = BOARD_WHITE
+    else:
+        print("Tried to flip empty board piece")
+        return
+
+def PlayPiece(board : list[list[int]], piece_color : int, row : int, col : int) -> None:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
