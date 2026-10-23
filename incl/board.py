@@ -77,7 +77,7 @@ def DrawBoard(playing_piece : int) -> None:
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
-def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None) -> bool:
+def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
