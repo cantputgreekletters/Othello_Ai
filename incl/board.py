@@ -4,9 +4,9 @@ from incl.game_states import *
 #Constants
 BOARD_SIZE : int = 8
 
-BOARD_EMPTY = 0
-BOARD_WHITE = 1
-BOARD_BLACK = 2
+BOARD_EMPTY : int = 0
+BOARD_WHITE : int = 1
+BOARD_BLACK : int = 2
 #/Constants
 
 BOARD : list[list[int]] = [None] * BOARD_SIZE # pyright: ignore[reportAssignmentType]
@@ -26,7 +26,9 @@ def InitBoard() -> None:
 
 def DrawBoard(playing_piece : int) -> None:
     global BOARD
-    #TODO SHOW LEGAL MOVES
+
+    assert playing_piece in (BOARD_WHITE, BOARD_BLACK)
+
     final_string : str = ""
     header = "+--" * BOARD_SIZE
     header += "+"
@@ -40,7 +42,6 @@ def DrawBoard(playing_piece : int) -> None:
         selected_legal_moves = BOARD_WHITE_LEGAL_MOVES
         legal_move_char = "🟡"
     else:
-        #raise error(?)
         selected_legal_moves = []
         legal_move_char = ""
 
@@ -60,13 +61,15 @@ def DrawBoard(playing_piece : int) -> None:
                 char = legal_move_char
             else:
                 char = "e" #e for error
-            
-            
+                        
 
             char += "|"
             str_ += char
+
         final_string += str_ + '\n'
+
     final_string += header + '\n'
+
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
@@ -106,6 +109,7 @@ def CheckGameState() -> GameState:
     """
     Returns true if the board signifies that the game is over.
     """
+    #TODO implement game state checking
     return NullGameState()
 
 if __name__ == "__main__":
