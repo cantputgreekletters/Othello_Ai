@@ -77,22 +77,30 @@ def DrawBoard(playing_piece : int) -> None:
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
-def _IsLegalMove(row : int, col : int, piece_color : int) -> bool:
+def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None) -> bool:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
+    if(not board):
+        board = BOARD
     #TODO Check what is a legal move and what is not.
 
     return False
 
-def FindLegalMoves(piece_color : int) -> None:
+def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
+    if not white_legal_moves:
+        white_legal_moves = BOARD_WHITE_LEGAL_MOVES
+    
+    if not black_legal_moves:
+        black_legal_moves = BOARD_BLACK_LEGAL_MOVES
+
 
     if(piece_color == BOARD_WHITE):
-        selected_board = BOARD_WHITE_LEGAL_MOVES
+        selected_board = white_legal_moves
     else:
-        selected_board = BOARD_BLACK_LEGAL_MOVES
+        selected_board = black_legal_moves
 
     selected_board.clear()
 
