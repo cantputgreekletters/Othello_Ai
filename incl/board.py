@@ -180,6 +180,29 @@ def CheckGameState() -> GameState:
     #TODO implement game state checking
     return NullGameState()
 
+def evaluate(self) -> int:
+#TODO add non stupid evaluation weights 
+    WEIGHTS = [
+        [100, -10,  10,  10,  10,  10, -10, 100],
+        [-10, -10, -10, -10, -10, -10, -10, -10],
+        [ 10, -10,   1,   1,   1,   1, -10,  10],
+        [ 10, -10,   1,   0,   0,   1, -10,  10],
+        [ 10, -10,   1,   0,   0,   1, -10,  10],
+        [ 10, -10,   1,   1,   1,   1, -10,  10],
+        [-10, -10, -10, -10, -10, -10, -10, -10],
+        [100, -10,  10,  10,  10,  10, -10, 100],]   
+    score = 0
+    for row in range(8):
+        for col in range(8):
+            if self.grid[row][col] == BOARD_BLACK:#weights are from blacks perspective 
+                #positive score: good for black
+                #negative score: good for white
+                score += WEIGHTS[row][col]
+            elif self.grid[row][col] == BOARD_WHITE:
+                score -= WEIGHTS[row][col]
+    return score
+
+
 if __name__ == "__main__":
     InitBoard()
     FindLegalMoves(BOARD_WHITE)
