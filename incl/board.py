@@ -88,7 +88,10 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
     opposite_piece = 3-piece_color
     for i in [-1,0,1]:
         for j in [-1,0,1]:
-            if board[row + i][col + j]==  opposite_piece:#checks if theres opposite pieces near to convert                      has_empty_space = False 
+            if (row+i) < 0 or (row+i) >= 8 or (col + j)< 0 or (col + j)>=8:
+                continue
+            if board[row + i][col + j]==  opposite_piece:#checks if theres opposite pieces near to convert                      
+                has_empty_space = False 
                 for k in range(2,8):
                 #[-1,-1] top left 
                 #[-1, 0] up
@@ -101,12 +104,12 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
                 #in the same direction as we found the opposite piece we need to check if theres a current color piece at the end of it 
                     if has_empty_space == True:
                         break
-                    if (row+i*k) <= 0 or (row+i*k) > 8 or (col + j*k)<= 0 or (col + j*k)>8:
+                    if (row+i*k) < 0 or (row+i*k) >= 8 or (col + j*k)< 0 or (col + j*k)>=8:
                         pass
-                        if board[row + i*k][col + j*k]==  piece_color:
-                            return True
-                        elif board[row + i*k][col + j*k]==  BOARD_EMPTY:
-                            has_empty_space = True
+                    if board[row + i*k][col + j*k]==  piece_color:
+                        return True
+                    elif board[row + i*k][col + j*k]==  BOARD_EMPTY:
+                        has_empty_space = True
         return False
 
 
