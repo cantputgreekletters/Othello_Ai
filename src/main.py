@@ -55,19 +55,34 @@ def GameLoop() -> None:
     DrawBoard(BOARD_EMPTY)
     PrintTokens()
 
+def _tf_input(msg : str) -> bool:
+    while True:
+        inp = input(f"{msg}. Y(es)/N(o)\n").lower() 
+        if inp in ("yes", "y"):
+            return True
+        elif inp in ("no", "n"):
+            return False
+        
+        print("Invalid option, try again")
+
 def Main() -> None:
     global Player1, Player2
-    #TODO βάλε επιλογή του παίχτη 1) αν θέλει να παίξει εναντίον ai. 2) τι χρώμα να έχει.
-    if ai_choice == YES :
-        if turn/color_choice == 1:
+    
+    AI_MAX_DEPTH : int = 5
+    ai_choice : bool = _tf_input("Do you want to play against AI?")
+    if ai_choice:
+        player_play_1 : bool = _tf_input("Do you want to play first?")
+        if player_play_1:
             Player1 = HumanPlayer(BOARD_BLACK)
-            Player2 = AiPlayer(BOARD_WHITE)
-        elif turn/color_choice == 2:
-            Player1 = AiPlayer(BOARD_BLACK)
+            Player2 = AiPlayer(BOARD_WHITE, AI_MAX_DEPTH)
+        else:
+            Player1 = AiPlayer(BOARD_BLACK, AI_MAX_DEPTH)
             Player2 = HumanPlayer(BOARD_WHITE)
-    elif ai_choice == NO:
+    else:
         Player1 = HumanPlayer(BOARD_BLACK)
         Player2 = HumanPlayer(BOARD_WHITE)
+
+    GameLoop()
 
 
 if __name__ == "__main__":
