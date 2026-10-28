@@ -58,8 +58,16 @@ def GameLoop() -> None:
 def Main() -> None:
     global Player1, Player2
     #TODO βάλε επιλογή του παίχτη 1) αν θέλει να παίξει εναντίον ai. 2) τι χρώμα να έχει.
-    Player1 = HumanPlayer(BOARD_WHITE)
-    Player2 = AiPlayer(BOARD_BLACK)
+    if ai_choice == YES :
+        if turn/color_choice == 1:
+            Player1 = HumanPlayer(BOARD_BLACK)
+            Player2 = AiPlayer(BOARD_WHITE)
+        elif turn/color_choice == 2:
+            Player1 = AiPlayer(BOARD_BLACK)
+            Player2 = HumanPlayer(BOARD_WHITE)
+    elif ai_choice == NO:
+        Player1 = HumanPlayer(BOARD_BLACK)
+        Player2 = HumanPlayer(BOARD_WHITE)
 
 
 if __name__ == "__main__":
