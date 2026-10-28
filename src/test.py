@@ -27,8 +27,23 @@ TESTS = {
     1 : Test1
 }
 
+def _test_selector() -> int:
+    max_tests : int = 1
+    print("1. Legality output checker")
+    while True:
+        try:
+            inp = int(input("Choose test: "))
+        except ValueError:
+            print("Give integer number")
+            continue
+
+        if(inp > 0 and inp <= max_tests):
+            return inp
+        print("Invalid input")
+
 def Main() -> None:
-    test = TESTS[1]
+    idx = _test_selector()
+    test = TESTS[idx]
     test()
 
 if __name__ == "__main__":
