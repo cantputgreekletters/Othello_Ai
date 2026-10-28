@@ -55,14 +55,15 @@ def DrawBoard(playing_piece : int) -> None:
 
         for cold_idx, val in enumerate(row):
             char : str = " "
-            if val == BOARD_EMPTY:
-                char = "  "
+
+            if((row_idx, cold_idx) in selected_legal_moves):
+                char = legal_move_char
             elif val == BOARD_WHITE:
                 char = "⚪"
             elif val == BOARD_BLACK:
                 char = "🔴" #terminal is black usually
-            elif((row_idx, cold_idx) in selected_legal_moves):
-                char = legal_move_char
+            elif val == BOARD_EMPTY:
+                char = "  "
             else:
                 char = "e" #e for error
                         
