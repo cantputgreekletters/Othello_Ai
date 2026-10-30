@@ -9,10 +9,10 @@ Player2 : BasePlayer | None = None
 GameRunning : bool = True
 message_buffer : str | None = None
 
-def HandleState(state : GameState) -> None:
+def HandleState(states : list[GameState]) -> None:
     global GameRunning, message_buffer
 
-    if(state == GameEndedState):
+    if(GameEndedState in states):
         GameRunning = False
 
 def PrintTokens() -> None:
@@ -31,22 +31,20 @@ def GameLoop() -> None:
     assert Player2 != None
     assert Player1.entitled_piece != Player2.entitled_piece
     
-    state : GameState
+    state : list[GameState] = CheckGameStates(Player1.entitled_piece)
     while(GameRunning):
-        FindLegalMoves(Player1.entitled_piece)
         DrawBoard(Player1.entitled_piece)
         PrintTokens()
 
         Player1.Play()
-        state = CheckGameState()
+        state = CheckGameStates(Player2.entitled_piece) #calculates the legal moves
         HandleState(state)
 
-        FindLegalMoves(Player2.entitled_piece)
         DrawBoard(Player2.entitled_piece)
         PrintTokens()
 
         Player2.Play()
-        state = CheckGameState()
+        state = CheckGameStates(Player1.entitled_piece) #calculates the legal moves
         HandleState(state)
 
     if(message_buffer):

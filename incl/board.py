@@ -114,7 +114,6 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
         return False
 
 
-
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
     if not white_legal_moves:
@@ -154,12 +153,22 @@ def PlayPiece(board : list[list[int]], piece_color : int, row : int, col : int) 
 
     #TODO add logic to playing the piece
 
-def CheckGameState() -> GameState:
-    """
-    Returns true if the board signifies that the game is over.
-    """
-    #TODO implement game state checking
-    return NullGameState()
+def CheckGameStates(turn : int) -> list[GameState]:
+    #TODO missing logic
+    states : list[GameState] = []
+    FindLegalMoves(BOARD_WHITE)
+    FindLegalMoves(BOARD_BLACK)
+
+    if turn == BOARD_WHITE and len(BOARD_WHITE_LEGAL_MOVES) == 0:
+        states.append(WhitePlayerSkip())
+    if turn == BOARD_BLACK and len(BOARD_BLACK_LEGAL_MOVES) == 0:
+        states.append(BlackPlayerSkip())
+    
+    full_board_cond : bool = sum([BOARD_EMPTY in row for row in BOARD]) > 0
+    if(full_board_cond):
+        states.append(GameEndedState())
+
+    return states
 
 def evaluate(self) -> int:
 #TODO add non stupid evaluation weights 
