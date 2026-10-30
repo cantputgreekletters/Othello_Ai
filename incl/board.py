@@ -84,7 +84,7 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
-    if(not board):
+    if(board is None):
         board = BOARD
 
     opposite_piece = 3-piece_color
@@ -119,20 +119,27 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
-    if(not board):
+    if(board is None):
         board = BOARD
     
+    if(board[row][col] != BOARD_EMPTY):
+        return False
+
     for _ in _FindLegalDirections(row, col, piece_color, board):
+        print(f"cock = {_}, row = {row}, col = {col}")
         return True
 
     return False
 
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
+    assert piece_color in (BOARD_WHITE, BOARD_BLACK)
+
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
-    if not white_legal_moves:
+
+    if white_legal_moves is None:
         white_legal_moves = BOARD_WHITE_LEGAL_MOVES
     
-    if not black_legal_moves:
+    if black_legal_moves is None:
         black_legal_moves = BOARD_BLACK_LEGAL_MOVES
 
 
@@ -164,7 +171,7 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] |
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
-    if(not board):
+    if(board is None):
         board = BOARD
 
     rev_piece = 3 - piece_color
