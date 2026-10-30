@@ -92,9 +92,11 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
         for j in [-1,0,1]:
             if (row+i) < 0 or (row+i) >= 8 or (col + j)< 0 or (col + j)>=8:
                 continue
-            if board[row + i][col + j]==  opposite_piece:#checks if theres opposite pieces near to convert                      
-                has_empty_space = False 
-                for k in range(2,8):
+            if board[row + i][col + j] != opposite_piece: continue#checks if theres opposite pieces near to convert                      
+            has_empty_space : bool = False 
+            is_out_of_bounds : bool
+            for k in range(2,8):
+                #in the same direction as we found the opposite piece we need to check if theres a current color piece at the end of it 
                 #[-1,-1] top left 
                 #[-1, 0] up
                 #[-1, 1] top right
@@ -103,15 +105,16 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
                 #[ 1,-1] bottom left
                 #[ 1, 0] down
                 #[ 1, 1] bottom right
-                #in the same direction as we found the opposite piece we need to check if theres a current color piece at the end of it 
-                    if has_empty_space == True:
-                        break
-                    if (row+i*k) < 0 or (row+i*k) >= 8 or (col + j*k)< 0 or (col + j*k)>=8:
-                        pass
-                    if board[row + i*k][col + j*k]==  piece_color:
-                        yield (i, j)
-                    elif board[row + i*k][col + j*k]==  BOARD_EMPTY:
-                        has_empty_space = True
+
+                is_out_of_bounds = (row+i*k) < 0 or (row+i*k) >= 8 or (col + j*k)< 0 or (col + j*k)>=8
+                if has_empty_space == True or is_out_of_bounds:
+                    break
+
+                if board[row + i*k][col + j*k] == piece_color:
+                    yield (i, j)
+                    break
+                elif board[row + i*k][col + j*k] == BOARD_EMPTY:
+                    has_empty_space = True
 
 
 def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
