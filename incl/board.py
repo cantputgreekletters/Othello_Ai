@@ -78,15 +78,14 @@ def DrawBoard(playing_piece : int) -> None:
     print("\033[2J\033[H", end="") #clears the terminal, does not work on all terminals though
     print(final_string)
 
-def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
+
+def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> Generator[tuple[int, int]]:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
     if(not board):
         board = BOARD
-    
-    #TODO use _FindLegalDirections
 
     opposite_piece = 3-piece_color
     for i in [-1,0,1]:
@@ -110,13 +109,23 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
                     if (row+i*k) < 0 or (row+i*k) >= 8 or (col + j*k)< 0 or (col + j*k)>=8:
                         pass
                     if board[row + i*k][col + j*k]==  piece_color:
-                        return True
+                        yield (i, j)
                     elif board[row + i*k][col + j*k]==  BOARD_EMPTY:
                         has_empty_space = True
-        return False
 
-def _FindLegalDirections(board : list[list[int]], row : int, col : int) -> Generator[tuple[int, int]]:
-    pass
+
+def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
+    assert row >= 0 and row < 8
+    assert col >= 0 and col < 8
+    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
+
+    if(not board):
+        board = BOARD
+    
+    for _ in _FindLegalDirections(row, col, piece_color, board):
+        return True
+
+    return False
 
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
@@ -150,14 +159,17 @@ def _FlipPiece(board : list[list[int]], row : int, col : int) -> None:
         print("Tried to flip empty board piece")
         return
 
-def PlayPiece(board : list[list[int]], piece_color : int, row : int, col : int) -> None:
+def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> None:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
+    if(not board):
+        board = BOARD
+
     rev_piece = 3 - piece_color
 
-    directions : Generator[tuple[int, int]] = _FindLegalDirections(board, row, col)
+    directions : Generator[tuple[int, int]] = _FindLegalDirections(row, col, piece_color, board)
     for direction in directions:
         new_row = row + direction[0]
         new_col = col + direction[1]
