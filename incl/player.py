@@ -16,6 +16,9 @@ class HumanPlayer(BasePlayer):
 
     @staticmethod
     def _input() -> tuple[int, int]: #returns i,j in [0, BOARD_SIZE - 1]
+        """
+        returns tuple[row, col]
+        """
         def _get_input(msg : str) -> int:
             while True:
                 try:
@@ -33,12 +36,7 @@ class HumanPlayer(BasePlayer):
         return (row, col)
     
     def Play(self) -> None:
-        if(self.entitled_piece == BOARD_BLACK):
-            selected_legal_moves = BOARD_BLACK_LEGAL_MOVES
-        elif(self.entitled_piece == BOARD_WHITE):
-            selected_legal_moves = BOARD_WHITE_LEGAL_MOVES    
-        else:
-            selected_legal_moves = []
+        selected_legal_moves = BOARD_LEGAL_MOVES[self.entitled_piece]
 
         if(len(selected_legal_moves)) == 0: return
 
@@ -48,4 +46,4 @@ class HumanPlayer(BasePlayer):
             print("The move you picked is not legal")
             inp : tuple[int, int] = self._input()
         row,col = inp
-        PlayPiece(BOARD, self.entitled_piece, row, col)
+        PlayPiece(row, col, self.entitled_piece)

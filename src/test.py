@@ -1,4 +1,5 @@
 from incl.board import *
+from pprint import pprint
 
 def Test1() -> None:
     InitBoard()
@@ -18,9 +19,7 @@ def Test1() -> None:
     FindLegalMoves(BOARD_BLACK)
     DrawBoard(BOARD_BLACK)
 
-    print(BOARD_WHITE_LEGAL_MOVES)
-    print(BOARD_BLACK_LEGAL_MOVES)
-
+    pprint(BOARD_LEGAL_MOVES)
 
 
 TESTS = {

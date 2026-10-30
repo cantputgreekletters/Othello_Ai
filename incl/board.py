@@ -10,8 +10,10 @@ BOARD_BLACK : int = 2
 #/Constants
 
 BOARD : list[list[int]] = [None] * BOARD_SIZE # pyright: ignore[reportAssignmentType]
-BOARD_WHITE_LEGAL_MOVES : list[tuple[int, int]] = []
-BOARD_BLACK_LEGAL_MOVES : list[tuple[int, int]] = []
+BOARD_LEGAL_MOVES : dict[int, list[tuple[int, int]]] = {
+    BOARD_WHITE : [],
+    BOARD_BLACK : []
+}
 
 def InitBoard() -> None:
     global BOARD
@@ -28,19 +30,10 @@ def DrawBoard(playing_piece : int) -> None:
     global BOARD
 
     assert playing_piece in (BOARD_WHITE, BOARD_BLACK)
-
-    legal_move_char : str
-    selected_legal_moves : list[tuple[int, int]]
-    if(playing_piece == BOARD_BLACK):
-        selected_legal_moves = BOARD_BLACK_LEGAL_MOVES
-        legal_move_char = "⭕"
-    elif(playing_piece == BOARD_WHITE):
-        selected_legal_moves = BOARD_WHITE_LEGAL_MOVES
-        legal_move_char = "🟡"
-    else:
-        selected_legal_moves = []
-        legal_move_char = ""
-
+    characters = ("", "⭕", "🟡")
+    legal_move_char : str = characters[playing_piece]
+    selected_legal_moves : list[tuple[int, int]] = BOARD_LEGAL_MOVES[playing_piece]
+    
     final_string : str = "".join(
         map(
             lambda x: f"  {x}",list(range(0, 8))
@@ -48,6 +41,8 @@ def DrawBoard(playing_piece : int) -> None:
         ) + "\n"
     header = " "+"+--" * BOARD_SIZE
     header += "+"
+
+    board_charachers = ("  ", "⚪", "🔴")
 
     for row_idx, row in enumerate(BOARD):
         final_string += header + '\n'
@@ -58,15 +53,8 @@ def DrawBoard(playing_piece : int) -> None:
 
             if((row_idx, cold_idx) in selected_legal_moves):
                 char = legal_move_char
-            elif val == BOARD_WHITE:
-                char = "⚪"
-            elif val == BOARD_BLACK:
-                char = "🔴" #terminal is black usually
-            elif val == BOARD_EMPTY:
-                char = "  "
             else:
-                char = "e" #e for error
-                        
+                char = board_charachers[val]
 
             char += "|"
             str_ += char
@@ -107,7 +95,7 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
                 #[ 1, 1] bottom right
 
                 is_out_of_bounds = (row+i*k) < 0 or (row+i*k) >= 8 or (col + j*k)< 0 or (col + j*k)>=8
-                if has_empty_space == True or is_out_of_bounds:
+                if has_empty_space or is_out_of_bounds:
                     break
 
                 if board[row + i*k][col + j*k] == piece_color:
@@ -139,10 +127,10 @@ def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] 
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
 
     if white_legal_moves is None:
-        white_legal_moves = BOARD_WHITE_LEGAL_MOVES
+        white_legal_moves = BOARD_LEGAL_MOVES[BOARD_WHITE]
     
     if black_legal_moves is None:
-        black_legal_moves = BOARD_BLACK_LEGAL_MOVES
+        black_legal_moves = BOARD_LEGAL_MOVES[BOARD_BLACK]
 
 
     if(piece_color == BOARD_WHITE):
@@ -194,10 +182,13 @@ def CheckGameStates(turn : int) -> list[GameState]:
     FindLegalMoves(BOARD_WHITE)
     FindLegalMoves(BOARD_BLACK)
 
-    if turn == BOARD_WHITE and len(BOARD_WHITE_LEGAL_MOVES) == 0:
-        states.append(WhitePlayerSkip())
-    if turn == BOARD_BLACK and len(BOARD_BLACK_LEGAL_MOVES) == 0:
-        states.append(BlackPlayerSkip())
+    skip_states = {
+        BOARD_WHITE : WhitePlayerSkip,
+        BOARD_BLACK : BlackPlayerSkip
+    }
+
+    if(len(BOARD_LEGAL_MOVES[turn]) == 0):
+        states.append(skip_states[turn])
     
     full_board_cond : bool = sum([BOARD_EMPTY in row for row in BOARD]) > 0
     if(full_board_cond):
@@ -231,5 +222,5 @@ def evaluate(self) -> int:
 if __name__ == "__main__":
     InitBoard()
     FindLegalMoves(BOARD_WHITE)
-    print(BOARD_WHITE_LEGAL_MOVES)
+    print(BOARD_LEGAL_MOVES)
     DrawBoard(BOARD_WHITE)
