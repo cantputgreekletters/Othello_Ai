@@ -129,7 +129,6 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
         return False
 
     for _ in _FindLegalDirections(row, col, piece_color, board):
-        print(f"cock = {_}, row = {row}, col = {col}")
         return True
 
     return False
