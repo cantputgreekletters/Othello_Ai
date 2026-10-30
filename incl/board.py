@@ -1,5 +1,5 @@
 from incl.game_states import *
-
+from typing import Generator
 
 #Constants
 BOARD_SIZE : int = 8
@@ -115,7 +115,7 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
                         has_empty_space = True
         return False
 
-def _FindLegalDirections(board : list[list[int]]) -> list[tuple[int, int]]:
+def _FindLegalDirections(board : list[list[int]], row : int, col : int) -> Generator[tuple[int, int]]:
     pass
 
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
@@ -157,7 +157,7 @@ def PlayPiece(board : list[list[int]], piece_color : int, row : int, col : int) 
 
     rev_piece = 3 - piece_color
 
-    directions : list[tuple[int, int]] = _FindLegalDirections(board)
+    directions : Generator[tuple[int, int]] = _FindLegalDirections(board, row, col)
     for direction in directions:
         new_row = row + direction[0]
         new_col = col + direction[1]
