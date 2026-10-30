@@ -86,6 +86,8 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
     if(not board):
         board = BOARD
     
+    #TODO use _FindLegalDirections
+
     opposite_piece = 3-piece_color
     for i in [-1,0,1]:
         for j in [-1,0,1]:
@@ -113,6 +115,8 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
                         has_empty_space = True
         return False
 
+def _FindLegalDirections(board : list[list[int]]) -> list[tuple[int, int]]:
+    pass
 
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
@@ -151,7 +155,17 @@ def PlayPiece(board : list[list[int]], piece_color : int, row : int, col : int) 
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
 
-    #TODO add logic to playing the piece
+    rev_piece = 3 - piece_color
+
+    directions : list[tuple[int, int]] = _FindLegalDirections(board)
+    for direction in directions:
+        new_row = row + direction[0]
+        new_col = col + direction[1]
+        while board[new_row][new_col] == rev_piece:
+            _FlipPiece(board, new_row, new_col)
+            
+            new_row = row + direction[0]
+            new_col = col + direction[1]
 
 def CheckGameStates(turn : int) -> list[GameState]:
     #TODO missing logic
