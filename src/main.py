@@ -63,13 +63,28 @@ def _tf_input(msg : str) -> bool:
         
         print("Invalid option, try again")
 
+def _depth_input() -> int:
+    while True:
+        depth= input("What is the max depth of the AI?")
+        try:
+            depth = int(depth)
+        except ValueError:
+            print("Invalid option, try again")
+            continue
+        if depth < 1:
+            print("Depth must be at least 1.")
+            continue
+        return depth
+
+AI_MAX_DEPTH: int = ask_max_depth()
+
 def Main() -> None:
     global Player1, Player2
-    
     AI_MAX_DEPTH : int = 5
     ai_choice : bool = _tf_input("Do you want to play against AI?")
     if ai_choice:
         player_play_1 : bool = _tf_input("Do you want to play first?")
+        AI_MAX_DEPTH : int = _depth_input()
         if player_play_1:
             Player1 = HumanPlayer(BOARD_BLACK)
             Player2 = AiPlayer(BOARD_WHITE, AI_MAX_DEPTH)

@@ -1,6 +1,7 @@
 from incl.game_states import *
 from typing import Generator
 
+import copy
 #Constants
 BOARD_SIZE : int = 8
 
@@ -174,7 +175,7 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] |
             new_col = col + direction[1]
 
 def CheckGameStates(turn : int) -> list[GameState]:
-    #TODO missing logic
+    #TODO missing logic 
     states : list[GameState] = []
     FindLegalMoves(BOARD_WHITE)
     FindLegalMoves(BOARD_BLACK)
@@ -192,6 +193,20 @@ def CheckGameStates(turn : int) -> list[GameState]:
         states.append(GameEndedState())
 
     return states
+
+#TODO kill the child (check if correct)
+def get_children(self,piece_color,board:list[list[int]]|None= None ) -> list[tuple[int, int, list[list[int]]]]:# list of row, col, boards
+    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
+    children = []
+    if(board is None):
+        board = BOARD
+    for row in range(8):
+        for col in range(8):
+            if _IsLegalMove(row, col,piece_color,board):
+                child = copy.deepcopy(board) # a copy of this board 
+                PlayPiece(row,col,piece_color,child)  # play piece on the child
+                children.append(row, col, child)
+    return children
 
 def evaluate(self) -> int:
 #TODO add non stupid evaluation weights 
