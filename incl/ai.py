@@ -1,6 +1,6 @@
 from incl.player import *
+from incl.board import *
 from random import random
-from board import IsLegalMove, PlayPiece, CheckGameStates
 from copy import deepcopy
 
 import math
@@ -37,9 +37,9 @@ class AiPlayer(BasePlayer):
     def minimax(self, board: list[list[int]]) -> Move:
         self.visited_nodes = 0
         if self.entitled_piece== BOARD_BLACK:
-            # if ai black, then it wants to MAXimize the value of the heuristic.
+            # if ai black (P1), then it wants to MAXimize the value of the heuristic.
             return self.max_value(board, 0, -math.inf, math.inf)  #-inf , inf for a , b 
-        else: # if ai white, then it wants to MINimize the value of the heuristic.
+        else: # if ai white (P2), then it wants to MINimize the value of the heuristic.
             return self.min_value(board, 0, -math.inf, math.inf) 
 
     def max_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:

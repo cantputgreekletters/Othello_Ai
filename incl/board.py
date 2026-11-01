@@ -32,7 +32,7 @@ def DrawBoard(playing_piece : int) -> None:
     global BOARD
 
     assert playing_piece in (BOARD_WHITE, BOARD_BLACK)
-    characters = ("", "⭕", "🟡")
+    characters = ("", "🟡", "⭕")
     legal_move_char : str = characters[playing_piece]
     selected_legal_moves : list[tuple[int, int]] = BOARD_LEGAL_MOVES[playing_piece]
     
@@ -114,7 +114,7 @@ def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]]
 
     if(board is None):
         board = BOARD
-    
+
     if(board[row][col] != BOARD_EMPTY):
         return False
 
@@ -157,6 +157,8 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] |
     if(board is None):
         board = BOARD
 
+    board[row][col] = piece_color
+
     rev_piece = 3 - piece_color
 
     directions : Generator[tuple[int, int]] = _FindLegalDirections(row, col, piece_color, board)
@@ -191,7 +193,7 @@ def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, le
     if(len(BOARD_LEGAL_MOVES[piece_color]) == 0):
         states.add(skip_states[piece_color])
     
-    full_board_cond : bool = sum([BOARD_EMPTY in row for row in board]) > 0
+    full_board_cond : bool = sum([BOARD_EMPTY in row for row in board]) == 0
     if(full_board_cond):
         states.add(GameEndedState())
         states.add(TerminalState())

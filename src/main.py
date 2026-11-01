@@ -9,7 +9,7 @@ Player2 : BasePlayer | None = None
 GameRunning : bool = True
 message_buffer : str | None = None
 
-def HandleState(states : list[GameState]) -> None:
+def HandleState(states : set[GameState]) -> None:
     global GameRunning, message_buffer
 
     if(GameEndedState in states):
@@ -30,8 +30,8 @@ def GameLoop() -> None:
     assert Player1 != None
     assert Player2 != None
     assert Player1.entitled_piece != Player2.entitled_piece
-    
-    state : list[GameState] = CheckGameStates(Player1.entitled_piece)
+    InitBoard()
+    state : set[GameState] = CheckGameStates(Player1.entitled_piece)
     while(GameRunning):
         DrawBoard(Player1.entitled_piece)
         PrintTokens()
@@ -50,7 +50,7 @@ def GameLoop() -> None:
     if(message_buffer):
         print(message_buffer)
 
-    DrawBoard(BOARD_EMPTY)
+    DrawBoard(BOARD_WHITE)
     PrintTokens()
 
 def _tf_input(msg : str) -> bool:

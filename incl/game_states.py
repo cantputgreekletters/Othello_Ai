@@ -1,6 +1,11 @@
 class GameState:
     def __eq__(self, value: object) -> bool:
+        #Needed for checking if a state is in a list
         return type(self) is value
+
+    def __hash__(self):
+        #Needed for sets
+        return hash(type(self))
 
 class WhitePlayerSkip(GameState):
     pass
