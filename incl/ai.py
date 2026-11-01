@@ -44,7 +44,7 @@ class AiPlayer(BasePlayer):
 
     def max_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
-        states : set[GameState] = CheckGameStates(BOARD_BLACK)
+        states : set[GameState] = CheckGameStates(BOARD_WHITE, board, {BOARD_WHITE : [], BOARD_BLACK : []})
         if TerminalState in states:
             return Move(value=evaluate(board)) 
         max_move = Move(value=-math.inf)
@@ -63,8 +63,7 @@ class AiPlayer(BasePlayer):
     # min_value works like max_value, the other way round.
     def min_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
-        
-        states : set[GameState] = CheckGameStates(BOARD_WHITE)
+        states : set[GameState] = CheckGameStates(BOARD_WHITE, board, {BOARD_WHITE : [], BOARD_BLACK : []})
         if TerminalState in states:#TODO how to check if board is terminal
             return Move(value=evaluate(board)) 
         
