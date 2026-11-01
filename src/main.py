@@ -76,8 +76,6 @@ def _depth_input() -> int:
             continue
         return depth
 
-AI_MAX_DEPTH: int = ask_max_depth()
-
 def Main() -> None:
     global Player1, Player2
     AI_MAX_DEPTH : int = 5
