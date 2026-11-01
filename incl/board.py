@@ -1,6 +1,6 @@
 from incl.game_states import *
 from typing import Generator
-
+from copy import deepcopy
 #Constants
 BOARD_SIZE : int = 8
 
@@ -120,6 +120,20 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
         return True
 
     return False
+
+#TODO kill the child (check if correct)
+def get_children(self,piece_color,board:list[list[int]]|None= None ) -> list[tuple[int, int, list[list[int]]]]:# list of row, col, boards
+    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
+    children = []
+    if(board is None):
+        board = BOARD
+    for row in range(8):
+        for col in range(8):
+            if _IsLegalMove(row, col,piece_color,board):
+                child = deepcopy(board) # a copy of this board 
+                PlayPiece(row,col,piece_color,child)  # play piece on the child
+                children.append(row, col, child)
+    return children
 
 def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
     assert piece_color in (BOARD_WHITE, BOARD_BLACK)
