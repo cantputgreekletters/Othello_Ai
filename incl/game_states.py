@@ -8,6 +8,12 @@ class WhitePlayerSkip(GameState):
 class BlackPlayerSkip(GameState):
     pass
 
+class TerminalState(GameState):
+    """
+    Terminal state is when both players have no valid moves
+    """
+    pass
+
 class GameEndedState(GameState):
     pass
 

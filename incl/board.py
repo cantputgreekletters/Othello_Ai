@@ -1,6 +1,8 @@
 from incl.game_states import *
 from typing import Generator
-from copy import deepcopy
+
+
+
 #Constants
 BOARD_SIZE : int = 8
 
@@ -105,7 +107,7 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
                     has_empty_space = True
 
 
-def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
+def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
@@ -121,42 +123,22 @@ def _IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]
 
     return False
 
-#TODO kill the child (check if correct)
-def get_children(self,piece_color,board:list[list[int]]|None= None ) -> list[tuple[int, int, list[list[int]]]]:# list of row, col, boards
-    assert piece_color in [BOARD_BLACK, BOARD_WHITE]
-    children = []
-    if(board is None):
-        board = BOARD
-    for row in range(8):
-        for col in range(8):
-            if _IsLegalMove(row, col,piece_color,board):
-                child = deepcopy(board) # a copy of this board 
-                PlayPiece(row,col,piece_color,child)  # play piece on the child
-                children.append(row, col, child)
-    return children
 
-def FindLegalMoves(piece_color : int, white_legal_moves : list[tuple[int, int]] | None = None, black_legal_moves : list[tuple[int, int]] | None = None) -> None:
+def FindLegalMoves(piece_color : int, legal_moves : dict[int, list[tuple[int, int]]] | None = None) -> None:
     assert piece_color in (BOARD_WHITE, BOARD_BLACK)
 
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
-
-    if white_legal_moves is None:
-        white_legal_moves = BOARD_LEGAL_MOVES[BOARD_WHITE]
     
-    if black_legal_moves is None:
-        black_legal_moves = BOARD_LEGAL_MOVES[BOARD_BLACK]
+    if legal_moves is None:
+        legal_moves = BOARD_LEGAL_MOVES
 
-
-    if(piece_color == BOARD_WHITE):
-        selected_board = white_legal_moves
-    else:
-        selected_board = black_legal_moves
+    selected_board = legal_moves[piece_color]
 
     selected_board.clear()
 
     for row in range(BOARD_SIZE):
         for col in range(BOARD_SIZE):
-            if(not _IsLegalMove(row, col, piece_color)): continue
+            if(not IsLegalMove(row, col, piece_color)): continue
             
             selected_board.append((row, col))
 
@@ -187,23 +169,32 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] |
             new_row = row + direction[0]
             new_col = col + direction[1]
 
-def CheckGameStates(turn : int) -> list[GameState]:
+def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, legal_moves : dict[int, list[tuple[int, int]]] | None = None) -> set[GameState]:
     #TODO missing logic 
-    states : list[GameState] = []
-    FindLegalMoves(BOARD_WHITE)
-    FindLegalMoves(BOARD_BLACK)
+
+    if(board is None):
+        board = BOARD
+
+    if legal_moves is None:
+        legal_moves = BOARD_LEGAL_MOVES
+
+    states : set[GameState] = set({})
+    
+    FindLegalMoves(BOARD_WHITE, legal_moves)
+    FindLegalMoves(BOARD_BLACK, legal_moves)
 
     skip_states = {
         BOARD_WHITE : WhitePlayerSkip,
         BOARD_BLACK : BlackPlayerSkip
     }
 
-    if(len(BOARD_LEGAL_MOVES[turn]) == 0):
-        states.append(skip_states[turn])
+    if(len(BOARD_LEGAL_MOVES[piece_color]) == 0):
+        states.add(skip_states[piece_color])
     
-    full_board_cond : bool = sum([BOARD_EMPTY in row for row in BOARD]) > 0
+    full_board_cond : bool = sum([BOARD_EMPTY in row for row in board]) > 0
     if(full_board_cond):
-        states.append(GameEndedState())
+        states.add(GameEndedState())
+        states.add(TerminalState())
 
     return states
 
