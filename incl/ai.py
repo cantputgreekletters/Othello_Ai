@@ -1,4 +1,15 @@
 from incl.player import *
+from random import random
+import math
+
+from dataclasses import dataclass
+@dataclass
+class Move:
+    row: int = -1
+    col: int = -1
+    piece_color: int = 0
+    board: list[list[int]] |None=None
+    value: float = 0 
 
 class AiPlayer(BasePlayer):
     def __init__(self, entitled_piece: int,max_depth: int) -> None:
@@ -6,26 +17,52 @@ class AiPlayer(BasePlayer):
         self.max_depth = max_depth  # how many moves ahead the ai looks.
         self.visited_nodes = 0  # boards visited by the last search, to compare minimax with alpha-beta.
 
-    def minimax(self, board: BOARD) -> Move
+    def minimax(self, board: list[list[int]]) -> Move:
         self.visited_nodes = 0
         if self.entitled_piece== BOARD_BLACK:
             # if ai black, then it wants to MAXimize the value of the heuristic.
-            return self.max_value(board, 0 -INF, INF)  # GAP 9: X is MAX, and the current board is at depth 0
+            return self.max_value(board, 0, -math.inf, math.inf)  #-inf , inf for a , b 
         else: # if ai white, then it wants to MINimize the value of the heuristic.
-            return self.min_value(board, 0 -INF, INF) #I think we need this -inf , inf for a-b 
+            return self.min_value(board, 0, -math.inf, math.inf) 
 
-
-    def max_value(self, board: BOARD, depth: int, alpha: float, beta: float) -> Move:
-        """The best move for MAX (X) on the board, together with its minimax value."""
+    def max_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
-
+        if terminal_board(board)==True or depth == self.max_depth:    #TODO how to check if board is terminal
+            return Move(value=evaluate(board)) 
+        max_move = Move(value=-math.inf)
+        children = get_children(BOARD_BLACK, board)#because max is from blacks perspective
+        if not children:#no children = no moves = forced pass
+            return Move(value=self.min_value(board, depth + 1, alpha, beta).value)
+        for row, col, child in children:
+            move = self.min_value(child, depth + 1, alpha, beta)
+            if move.value > max_move.value or (move.value == max_move.value and random() < 0.5):#random move if equal value
+                max_move = Move(row, col,BOARD_BLACK,board,move.value)
+            alpha = max(alpha, max_move.value)#raise MAX's guaranteed value
+            if alpha >= beta: # MIN will never allow this branch-> murder
+                break
         return max_move
 
     # min_value works like max_value, the other way round.
-    def min_value(self, board: Board, depth: int) -> Move:
-        """The best move for MIN (O) on the board, together with its minimax value."""
+    def min_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
-
+        if terminal_board(board)==True or depth == self.max_depth:    #TODO how to check if board is terminal
+            return Move(value=evaluate(board)) 
+        min_move = Move(value=math.inf)
+        children = get_children(BOARD_WHITE, board)#because max is from blacks perspective
+        if not children:#no children = no moves = forced pass
+            return Move(value=self.max_value(board, depth + 1, alpha, beta).value)
+        for row, col, child in children:
+            move = self.max_value(child, depth + 1, alpha, beta)
+            if move.value < min_move.value or (move.value == min_move.value and random() < 0.5):#random move if equal value
+                min_move = Move(row, col,BOARD_WHITE,board,move.value)
+            beta = min(beta, min_move.value)#raise MIN's guaranteed value
+            if alpha >= beta: # MAX will never allow this branch-> murder
+                break
         return min_move
+    
+    def ai_move(self, board: list[list[int]]) -> None:
+        move = self.minimax(board)
+        if (move.row, move.col) != (-1, -1):#(-1,-1) means pass
+            PlayPiece(move.row, move.col, move.piece_color, move.board)
 
 
