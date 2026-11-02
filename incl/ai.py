@@ -20,7 +20,6 @@ class AiPlayer(BasePlayer):
         self.max_depth = max_depth  # how many moves ahead the ai looks.
         self.visited_nodes = 0  # boards visited by the last search, to compare minimax with alpha-beta.
 
-    #TODO kill the child (check if correct)
     def get_children(self, piece_color,board:list[list[int]]|None= None ) -> list[tuple[int, int, list[list[int]]]]:# list of row, col, boards
         assert piece_color in [BOARD_BLACK, BOARD_WHITE]
         children = []
@@ -45,7 +44,7 @@ class AiPlayer(BasePlayer):
     def max_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
         states : set[GameState] = CheckGameStates(BOARD_WHITE, board, {BOARD_WHITE : [], BOARD_BLACK : []})
-        if TerminalState in states:
+        if TerminalState in states or depth == self.max_depth:
             return Move(value=evaluate(board)) 
         max_move = Move(value=-math.inf)
         children = self.get_children(BOARD_BLACK, board)#because max is from blacks perspective
@@ -64,7 +63,7 @@ class AiPlayer(BasePlayer):
     def min_value(self, board: list[list[int]] , depth: int, alpha: float, beta: float) -> Move:
         self.visited_nodes += 1
         states : set[GameState] = CheckGameStates(BOARD_WHITE, board, {BOARD_WHITE : [], BOARD_BLACK : []})
-        if TerminalState in states:#TODO how to check if board is terminal
+        if TerminalState in states or depth == self.max_depth:
             return Move(value=evaluate(board)) 
         
         min_move = Move(value=math.inf)
@@ -80,8 +79,8 @@ class AiPlayer(BasePlayer):
                 break
         return min_move
     
-    def ai_move(self, board: list[list[int]]) -> None:
-        move = self.minimax(board)
+    def Play(self) -> None:
+        move = self.minimax(BOARD)
         if (move.row, move.col) != (-1, -1):#(-1,-1) means pass
             PlayPiece(move.row, move.col, move.piece_color, move.board)
 
