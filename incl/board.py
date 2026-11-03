@@ -123,6 +123,9 @@ def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]]
 
     return False
 
+def has_moves(self, piece_color, board) -> bool: #for child boards
+    return any(IsLegalMove(r, c, piece_color, board)
+               for r in range(8) for c in range(8))
 
 def FindLegalMoves(piece_color : int, legal_moves : dict[int, list[tuple[int, int]]] | None = None) -> None:
     assert piece_color in (BOARD_WHITE, BOARD_BLACK)
@@ -200,7 +203,7 @@ def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, le
 
     return states
 
-def evaluate(self) -> int:
+def evaluate(board: list[list[int]]) -> int:
 #TODO add non stupid evaluation weights 
     WEIGHTS = [
         [100, -10,  10,  10,  10,  10, -10, 100],
@@ -214,11 +217,11 @@ def evaluate(self) -> int:
     score = 0
     for row in range(8):
         for col in range(8):
-            if self.grid[row][col] == BOARD_BLACK:#weights are from blacks perspective 
+            if board[row][col] == BOARD_BLACK:#weights are from blacks perspective 
                 #positive score: good for black
                 #negative score: good for white
                 score += WEIGHTS[row][col]
-            elif self.grid[row][col] == BOARD_WHITE:
+            elif board[row][col] == BOARD_WHITE:
                 score -= WEIGHTS[row][col]
     return score
 
