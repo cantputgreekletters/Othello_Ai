@@ -197,7 +197,8 @@ def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, le
         states.add(skip_states[piece_color])
     
     full_board_cond : bool = sum([BOARD_EMPTY in row for row in board]) == 0
-    if(full_board_cond):
+    no_available_moves : bool = WhitePlayerSkip in states and BlackPlayerSkip in states
+    if(full_board_cond or no_available_moves):
         states.add(GameEndedState())
         states.add(TerminalState())
 
