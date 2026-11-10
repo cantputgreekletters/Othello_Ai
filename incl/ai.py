@@ -11,7 +11,7 @@ class Move:
     row: int = -1
     col: int = -1
     piece_color: int = 0
-    board: list[list[int]] |None=None
+    board: list[list[int]] | None = None
     value: float = 0 
 
 class AiPlayer(BasePlayer):
@@ -82,6 +82,10 @@ class AiPlayer(BasePlayer):
     def Play(self) -> None:
         move = self.minimax(BOARD)
         if (move.row, move.col) != (-1, -1):#(-1,-1) means pass
-            PlayPiece(move.row, move.col, move.piece_color, move.board)
+            if(move.board is None):
+                PlayPiece(move.row, move.col, move.piece_color)
+            else:
+                PlayPiece(move.row, move.col, move.piece_color, move.board)
+
 
 

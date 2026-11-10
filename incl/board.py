@@ -69,13 +69,10 @@ def DrawBoard(playing_piece : int) -> None:
     print(final_string)
 
 
-def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> Generator[tuple[int, int]]:
+def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[list[int]] = BOARD) -> Generator[tuple[int, int]]:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
-
-    if(board is None):
-        board = BOARD
 
     opposite_piece = 3-piece_color
     for i in [-1,0,1]:
@@ -107,13 +104,10 @@ def _FindLegalDirections(row : int, col : int, piece_color : int, board : list[l
                     has_empty_space = True
 
 
-def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> bool:
+def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]] = BOARD) -> bool:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
-
-    if(board is None):
-        board = BOARD
 
     if(board[row][col] != BOARD_EMPTY):
         return False
@@ -123,11 +117,8 @@ def IsLegalMove(row : int, col : int, piece_color : int, board : list[list[int]]
 
     return False
 
-def has_moves(self, piece_color, board) -> bool: #for child boards
-    return any(IsLegalMove(r, c, piece_color, board)
-               for r in range(8) for c in range(8))
 
-def FindLegalMoves(piece_color : int, legal_moves : dict[int, list[tuple[int, int]]] | None = None) -> None:
+def FindLegalMoves(piece_color : int, legal_moves : dict[int, list[tuple[int, int]]] = BOARD_LEGAL_MOVES) -> None:
     assert piece_color in (BOARD_WHITE, BOARD_BLACK)
 
     global BOARD_WHITE_LEGAL_MOVES, BOARD_BLACK_LEGAL_MOVES
@@ -152,13 +143,10 @@ def _FlipPiece(board : list[list[int]], row : int, col : int) -> None:
         return
     board[row][col] = 3 - val    
 
-def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] | None = None) -> None:
+def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] = BOARD) -> None:
     assert row >= 0 and row < 8
     assert col >= 0 and col < 8
     assert piece_color in [BOARD_BLACK, BOARD_WHITE]
-
-    if(board is None):
-        board = BOARD
 
     board[row][col] = piece_color
 
@@ -174,14 +162,8 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] |
             new_row = row + direction[0]
             new_col = col + direction[1]
 
-def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, legal_moves : dict[int, list[tuple[int, int]]] | None = None) -> set[GameState]:
+def CheckGameStates(piece_color : int, board : list[list[int]] = BOARD, legal_moves : dict[int, list[tuple[int, int]]] = BOARD_LEGAL_MOVES) -> set[GameState]:
     #TODO missing logic 
-
-    if(board is None):
-        board = BOARD
-
-    if legal_moves is None:
-        legal_moves = BOARD_LEGAL_MOVES
 
     states : set[GameState] = set({})
     
@@ -205,7 +187,7 @@ def CheckGameStates(piece_color : int, board : list[list[int]] | None = None, le
     return states
 
 def evaluate(board: list[list[int]]) -> int:
-#TODO add non stupid evaluation weights 
+    #TODO add non stupid evaluation weights 
     WEIGHTS = [
         [100, -10,  10,  10,  10,  10, -10, 100],
         [-10, -10, -10, -10, -10, -10, -10, -10],
