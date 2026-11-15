@@ -163,7 +163,6 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] =
             new_col = col + direction[1]
 
 def CheckGameStates(piece_color : int, board : list[list[int]] = BOARD, legal_moves : dict[int, list[tuple[int, int]]] = BOARD_LEGAL_MOVES) -> set[GameState]:
-    #TODO missing logic 
 
     states : set[GameState] = set({})
     
@@ -187,16 +186,15 @@ def CheckGameStates(piece_color : int, board : list[list[int]] = BOARD, legal_mo
     return states
 
 def evaluate(board: list[list[int]]) -> int:
-    #TODO add non stupid evaluation weights 
     WEIGHTS = [
-        [100, -10,  10,  10,  10,  10, -10, 100],
-        [-10, -10, -10, -10, -10, -10, -10, -10],
-        [ 10, -10,   1,   1,   1,   1, -10,  10],
-        [ 10, -10,   1,   0,   0,   1, -10,  10],
-        [ 10, -10,   1,   0,   0,   1, -10,  10],
-        [ 10, -10,   1,   1,   1,   1, -10,  10],
-        [-10, -10, -10, -10, -10, -10, -10, -10],
-        [100, -10,  10,  10,  10,  10, -10, 100],]   
+        [100, -10,  20,  15,  15,  20, -10, 100],
+        [-10, -20, -10, -10, -10, -10, -20, -10],
+        [ 20, -10,  10,   5,   5,  10, -10,  20],
+        [ 15, -10,   5,   0,   0,   5, -10,  15],
+        [ 15, -10,   5,   0,   0,   5, -10,  15],
+        [ 20, -10,  10,   5,   5,  10, -10,  20],
+        [-10, -20, -10, -10, -10, -10, -20, -10],
+        [100, -10,  20,  15,  15,  20, -10, 100],]   
     score = 0
     for row in range(8):
         for col in range(8):
