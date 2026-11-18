@@ -159,8 +159,8 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] =
         while board[new_row][new_col] == rev_piece:
             _FlipPiece(board, new_row, new_col)
             
-            new_row = row + direction[0]
-            new_col = col + direction[1]
+            new_row += direction[0]
+            new_col += direction[1]
 
 def CheckGameStates(piece_color : int, board : list[list[int]] = BOARD, legal_moves : dict[int, list[tuple[int, int]]] = BOARD_LEGAL_MOVES) -> set[GameState]:
 
