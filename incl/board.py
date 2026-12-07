@@ -154,8 +154,8 @@ def PlayPiece(row : int, col : int, piece_color : int, board : list[list[int]] =
 
     directions : Generator[tuple[int, int]] = _FindLegalDirections(row, col, piece_color, board)
     for direction in directions:
-        new_row = row + direction[0]
-        new_col = col + direction[1]
+        new_row += direction[0]
+        new_col += direction[1]
         while board[new_row][new_col] == rev_piece:
             _FlipPiece(board, new_row, new_col)
             
